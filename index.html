@@ -32,9 +32,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Ramadhan">
 
-  <link id="appFavicon" rel="icon" type="image/png">
-  <link id="appTouchIcon" rel="apple-touch-icon" sizes="180x180">
-  <link id="appManifest" rel="manifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.json">
 
   <!-- Pustaka Rasmi Google Identity Services (One Tap & Continue with Google) -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -259,64 +259,14 @@
       }
     });
 
-    // Jana Ikon Skrin Utama & Manifest PWA
-    (function pasangIkonDanManifest() {
-      function janaIkonPng(saiz) {
-        const c = document.createElement("canvas");
-        c.width = saiz;
-        c.height = saiz;
-        const ctx = c.getContext("2d");
-
-        const grad = ctx.createLinearGradient(0, 0, saiz, saiz);
-        grad.addColorStop(0, "#14b8a6");
-        grad.addColorStop(0.5, "#0f766e");
-        grad.addColorStop(1, "#064e3b");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, saiz, saiz);
-
-        ctx.beginPath();
-        ctx.arc(saiz * 0.5, saiz * 0.5, saiz * 0.36, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-        ctx.fill();
-
-        const cx = saiz * 0.48, cy = saiz * 0.5, r = saiz * 0.24;
-        ctx.fillStyle = "#fbbf24";
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0.25 * Math.PI, 1.75 * Math.PI);
-        ctx.arc(cx + r * 0.42, cy - r * 0.12, r * 0.82, 1.65 * Math.PI, 0.35 * Math.PI, true);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = "#fde68a";
-        ctx.beginPath();
-        ctx.arc(saiz * 0.65, saiz * 0.36, saiz * 0.038, 0, Math.PI * 2);
-        ctx.fill();
-
-        return c.toDataURL("image/png");
-      }
-
-      const ikon192 = janaIkonPng(192);
-      const ikon512 = janaIkonPng(512);
-      document.getElementById("appFavicon").href = ikon192;
-      document.getElementById("appTouchIcon").href = ikon192;
-
-      const manifestData = {
-        name: "Ramadhan Penuh Makna",
-        short_name: "Ramadhan",
-        start_url: window.location.origin + window.location.pathname,
-        scope: "./",
-        display: "standalone",
-        orientation: "portrait",
-        background_color: "#0f766e",
-        theme_color: "#0f766e",
-        icons: [
-          { src: ikon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
-          { src: ikon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
-      document.getElementById("appManifest").href = URL.createObjectURL(blob);
-    })();
+    // Daftar Service Worker untuk sokongan Install PWA penuh
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js").catch(function(err) {
+      console.warn("SW tidak didaftar:", err);
+    });
+  });
+}
 
     window.addEventListener("load", mulakanGoogleSignIn);
   </script>
