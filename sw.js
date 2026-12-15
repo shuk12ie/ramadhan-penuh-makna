@@ -3,9 +3,9 @@ const APP_SCOPE = "/ramadhan-penuh-makna/";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json?v=3",
-  "./icon-192.png?v=3",
-  "./icon-512.png?v=3"
+  "./manifest.json?v=4",
+  "./rpm-icon-192.png?v=4",
+  "./rpm-icon-512.png?v=4"
 ];
 
 self.addEventListener("install", event => {
